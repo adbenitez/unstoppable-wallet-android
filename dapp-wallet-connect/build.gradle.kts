@@ -38,8 +38,14 @@ dependencies {
     implementation(libs.androidx.core.ktx)
 
     implementation(platform(libs.reown.bom))
-    implementation(libs.reown.walletkit)
-    implementation(libs.reown.android.core)
+    implementation(libs.reown.walletkit) {
+        exclude(group = "com.google.firebase")
+        exclude(group = "com.google.android.gms")
+    }
+    implementation(libs.reown.android.core) {
+        exclude(group = "com.google.firebase")
+        exclude(group = "com.google.android.gms")
+    }
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.junit.ext)

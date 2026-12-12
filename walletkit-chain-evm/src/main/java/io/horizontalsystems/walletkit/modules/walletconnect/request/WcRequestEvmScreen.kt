@@ -167,7 +167,11 @@ fun WCNewSignRequestScreen(
         }
     }
     BottomSheetBody { snackbarActions ->
+        val bodyMaxHeight = LocalConfiguration.current.screenHeightDp.dp * 0.75f
         Column(
+            modifier = Modifier
+                .heightIn(max = bodyMaxHeight)
+                .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Box(
@@ -322,43 +326,44 @@ fun WCNewSignRequestScreen(
                     ),
                 )
             }
+        }
 
-            ButtonsGroupHorizontal {
-                HSButton(
-                    title = stringResource(R.string.Button_Reject),
-                    variant = ButtonVariant.Secondary,
-                    size = ButtonSize.Medium,
-                    modifier = Modifier.weight(1f),
-                    enabled = !confirmAction.inProgress,
-                    onClick = {
-                        logger.info("decline request")
-                        onDecline()
-                        navigation.removeLastOrNull()
-                    }
-                )
-                HSButton(
-                    title = stringResource(R.string.Button_Confirm),
-                    variant = ButtonVariant.Primary,
-                    modifier = Modifier.weight(1f),
-                    enabled = !confirmAction.inProgress,
-                    onClick = {
-                        logger.info("allow request")
-                        confirmAction.run {
-                            try {
-                                // Offload the signing (CPU-bound crypto) off the Main thread, but
-                                // keep removeLastOrNull() on Main — it mutates UI state.
-                                // NonCancellable: this scope dies with the composition (locking the
-                                // app tears the sheet down), and a confirmed sign-and-respond must
-                                // not be dropped halfway.
-                                withContext(Dispatchers.Default + NonCancellable) { onAllow() }
-                                navigation.removeLastOrNull()
-                            } catch (e: Throwable) {
-                                showError(view, e)
-                            }
+        // Outside the scrolling column: the actions must not scroll away with the content.
+        ButtonsGroupHorizontal {
+            HSButton(
+                title = stringResource(R.string.Button_Reject),
+                variant = ButtonVariant.Secondary,
+                size = ButtonSize.Medium,
+                modifier = Modifier.weight(1f),
+                enabled = !confirmAction.inProgress,
+                onClick = {
+                    logger.info("decline request")
+                    onDecline()
+                    navigation.removeLastOrNull()
+                }
+            )
+            HSButton(
+                title = stringResource(R.string.Button_Confirm),
+                variant = ButtonVariant.Primary,
+                modifier = Modifier.weight(1f),
+                enabled = !confirmAction.inProgress,
+                onClick = {
+                    logger.info("allow request")
+                    confirmAction.run {
+                        try {
+                            // Offload the signing (CPU-bound crypto) off the Main thread, but
+                            // keep removeLastOrNull() on Main — it mutates UI state.
+                            // NonCancellable: this scope dies with the composition (locking the
+                            // app tears the sheet down), and a confirmed sign-and-respond must
+                            // not be dropped halfway.
+                            withContext(Dispatchers.Default + NonCancellable) { onAllow() }
+                            navigation.removeLastOrNull()
+                        } catch (e: Throwable) {
+                            showError(view, e)
                         }
                     }
-                )
-            }
+                }
+            )
         }
     }
     messageBottomSheet?.let { message ->

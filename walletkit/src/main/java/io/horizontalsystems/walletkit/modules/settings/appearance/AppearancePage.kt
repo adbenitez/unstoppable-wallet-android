@@ -153,6 +153,7 @@ fun AppearanceScreen(navigation: HSNavigation) {
                 }
             )
 
+/*
             VSpacer(24.dp)
 
             HeaderText(text = stringResource(id = R.string.Appearance_MarketsTab))
@@ -192,6 +193,7 @@ fun AppearanceScreen(navigation: HSNavigation) {
                     }
                 )
             )
+*/
 
             AnimatedVisibility(visible = !uiState.marketsTabHidden) {
                 Column {

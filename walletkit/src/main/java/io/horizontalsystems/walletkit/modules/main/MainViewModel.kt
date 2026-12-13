@@ -116,7 +116,7 @@ class MainViewModel(
 
         viewModelScope.launch {
             localStorage.marketsTabEnabledFlow.collect { enabled ->
-                marketsTabEnabled = enabled
+                marketsTabEnabled = false
                 syncNavigation()
             }
         }

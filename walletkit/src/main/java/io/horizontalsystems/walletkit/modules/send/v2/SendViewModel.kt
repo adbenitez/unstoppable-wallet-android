@@ -8,7 +8,7 @@ import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.chain.SendChainSettings
 import io.horizontalsystems.walletkit.core.collectSafely
 import io.horizontalsystems.walletkit.entities.Wallet
-import io.horizontalsystems.walletkit.modules.privatesend.PrivateSendManager
+//import io.horizontalsystems.walletkit.modules.privatesend.PrivateSendManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -34,14 +34,15 @@ data class SendUiState(
  */
 class SendViewModel(
     val wallet: Wallet,
-    private val privateSendManager: PrivateSendManager,
+//    private val privateSendManager: PrivateSendManager,
 ) : ViewModelUiState<SendUiState>() {
 
     private var tab = SendTab.Standard
-    private var privateSendSupported = privateSendManager.isSupported(wallet.token)
+    private var privateSendSupported = false
     private val _chainSettingsFlow = MutableStateFlow<SendChainSettings?>(null)
     val chainSettingsFlow = _chainSettingsFlow.asStateFlow()
 
+/*
     init {
         observePrivateSendSupport()
     }
@@ -71,6 +72,7 @@ class SendViewModel(
             }
         }
     }
+*/
 
     override fun createState() = SendUiState(
         wallet = wallet,
@@ -93,7 +95,7 @@ class SendViewModel(
     class Factory(private val wallet: Wallet) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return SendViewModel(wallet, App.privateSendManager) as T
+            return SendViewModel(wallet) as T
         }
     }
 }

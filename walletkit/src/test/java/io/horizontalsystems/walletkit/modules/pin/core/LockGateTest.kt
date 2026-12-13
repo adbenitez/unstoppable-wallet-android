@@ -51,7 +51,7 @@ class LockGateTest {
     fun `wallet tabs require unlock`() {
         gate.currentPageAccessibleWhileLocked = true
 
-        for (tab in listOf(MainNavigation.Balance, MainNavigation.Swap, MainNavigation.Settings)) {
+        for (tab in listOf(MainNavigation.Balance, MainNavigation.Transactions, MainNavigation.Settings)) {
             gate.selectedTab = tab
             assertTrue("keypad expected for $tab", gate.showUnlock)
             assertFalse(gate.isTabAccessibleWhileLocked(tab))

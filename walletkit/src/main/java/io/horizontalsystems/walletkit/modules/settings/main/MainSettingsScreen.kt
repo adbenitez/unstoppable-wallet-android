@@ -141,6 +141,7 @@ private fun SettingSections(
                 )
             }
         }
+/*
         if (isFDroidBuild) {
             add {
                 DonateBanner(
@@ -150,10 +151,12 @@ private fun SettingSections(
                 )
             }
         }
+*/
     }
 
     BannerCarousel(banners = banners)
 
+/*
     CellUniversalLawrenceSection(
         listOf {
             HsSettingCell(
@@ -168,6 +171,7 @@ private fun SettingSections(
     )
 
     VSpacer(24.dp)
+ */
 
     CellUniversalLawrenceSection(
         listOfNotNull({
@@ -319,6 +323,7 @@ private fun SettingSections(
         }
     )
 
+/*
     VSpacer(4.dp)
 
     if (isFDroidBuild) {
@@ -348,7 +353,7 @@ private fun SettingSections(
             }
         )
     }
-
+*/
 
     VSpacer(24.dp)
 
@@ -364,7 +369,7 @@ private fun SettingSections(
                     stat(page = StatPage.Settings, event = StatEvent.Open(StatPage.AboutApp))
                 }
             )
-        }, {
+        }, /*{
             HsSettingCell(
                 R.string.Settings_RateUs,
                 R.drawable.star_24,
@@ -400,9 +405,10 @@ private fun SettingSections(
                     navigation.slideFromRight(GuidesPage)
                 }
             )
-        })
+        }*/)
     )
 
+/*
     VSpacer(24.dp)
 
     CellUniversalLawrenceSection(
@@ -431,6 +437,7 @@ private fun SettingSections(
             )
         })
     )
+*/
 
     if (uiState.donateEnabled) {
         VSpacer(24.dp)
@@ -450,11 +457,13 @@ private fun SettingSections(
         )
     }
 
+/*
     if (BuildConfig.DEBUG) {
         VSpacer(24.dp)
 
         DebugSettingsSection()
     }
+*/
 
     VSpacer(32.dp)
 }
@@ -584,6 +593,7 @@ private fun SettingsFooter(appVersion: String, companyWebPage: String) {
                 .width(100.dp)
                 .padding(top = 8.dp, bottom = 4.5.dp)
             )
+/*
         Text(
             text = stringResource(R.string.Settings_InfoSubtitle),
             style = ComposeAppTheme.typography.micro,
@@ -603,6 +613,7 @@ private fun SettingsFooter(appVersion: String, companyWebPage: String) {
             modifier = Modifier.padding(top = 12.dp, bottom = 32.dp),
             text = stringResource(R.string.Settings_CompanyName),
         )
+ */
     }
 }
 

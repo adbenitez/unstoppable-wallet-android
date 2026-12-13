@@ -1,7 +1,7 @@
 package io.horizontalsystems.walletkit.chain.bitcoin
 
 import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.modules.privatesend.PrivateSendBtcParams
+//import io.horizontalsystems.walletkit.modules.privatesend.PrivateSendBtcParams
 import io.horizontalsystems.walletkit.core.chain.SendChainSettings
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionData
 import io.horizontalsystems.bitcoincore.storage.UtxoFilters
@@ -65,6 +65,7 @@ abstract class BitcoinFamilyPlugin : ChainPlugin {
     override fun sendSettingsPage(wallet: Wallet, address: String?): HSPage =
         SendBtcSettingsPage(wallet, address)
 
+/*
     override fun privateSendBtcParams(token: Token, settings: SendChainSettings?) = PrivateSendBtcParams(
         // The send service fetches the recommended rate and offers it in its settings.
         feeRate = null,
@@ -72,6 +73,7 @@ abstract class BitcoinFamilyPlugin : ChainPlugin {
         transactionSorting = App.btcBlockchainManager.transactionSortMode(token.blockchainType),
         rbfEnabled = token.blockchainType.rbfSupported && App.localStorage.rbfEnabled,
     )
+*/
 
     override fun depositTransactionData(
         token: Token,

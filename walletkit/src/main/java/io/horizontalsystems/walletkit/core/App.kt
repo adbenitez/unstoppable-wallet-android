@@ -90,9 +90,9 @@ import io.horizontalsystems.walletkit.modules.contacts.ContactsRepository
 import io.horizontalsystems.walletkit.modules.market.favorites.MarketFavoritesMenuService
 import io.horizontalsystems.walletkit.modules.market.topplatforms.TopPlatformsRepository
 import io.horizontalsystems.walletkit.modules.multiswap.history.SwapRecordManager
-import io.horizontalsystems.walletkit.modules.multiswap.history.SwapSyncService
-import io.horizontalsystems.walletkit.modules.multiswap.providers.SwapProviderInfoManager
-import io.horizontalsystems.walletkit.modules.privatesend.PrivateSendManager
+//import io.horizontalsystems.walletkit.modules.multiswap.history.SwapSyncService
+//import io.horizontalsystems.walletkit.modules.multiswap.providers.SwapProviderInfoManager
+//import io.horizontalsystems.walletkit.modules.privatesend.PrivateSendManager
 import io.horizontalsystems.walletkit.modules.opencryptopay.OcpProofSubmissionWorker
 import io.horizontalsystems.walletkit.modules.pin.PinComponent
 import io.horizontalsystems.walletkit.modules.pin.core.LockGate
@@ -214,9 +214,9 @@ abstract class App : CoreApp(), WorkConfiguration.Provider, ImageLoaderFactory {
         lateinit var appIconService: AppIconService
         lateinit var paidActionSettingsManager: PaidActionSettingsManager
         lateinit var swapRecordManager: SwapRecordManager
-        lateinit var swapSyncService: SwapSyncService
-        lateinit var swapProviderInfoManager: SwapProviderInfoManager
-        lateinit var privateSendManager: PrivateSendManager
+//        lateinit var swapSyncService: SwapSyncService
+//        lateinit var swapProviderInfoManager: SwapProviderInfoManager
+//        lateinit var privateSendManager: PrivateSendManager
         var trialExpired: Boolean = false
     }
 
@@ -343,9 +343,9 @@ abstract class App : CoreApp(), WorkConfiguration.Provider, ImageLoaderFactory {
         contactsRepository = ContactsRepository(marketKit)
         recentAddressManager = RecentAddressManager(accountManager, appDatabase.recentAddressDao(), ActionCompletedDelegate)
         swapRecordManager = SwapRecordManager(accountManager, appDatabase.swapRecordDao())
-        swapSyncService = SwapSyncService(swapRecordManager, appConfigProvider)
-        swapProviderInfoManager = SwapProviderInfoManager(appConfigProvider, localStorage)
-        privateSendManager = PrivateSendManager(appConfigProvider, localStorage)
+//        swapSyncService = SwapSyncService(swapRecordManager, appConfigProvider)
+//        swapProviderInfoManager = SwapProviderInfoManager(appConfigProvider, localStorage)
+//        privateSendManager = PrivateSendManager(appConfigProvider, localStorage)
         evmBlockchainManager = EvmBlockchainManager(marketKit)
 
 
@@ -557,7 +557,7 @@ abstract class App : CoreApp(), WorkConfiguration.Provider, ImageLoaderFactory {
         localeAwareContext(this)
     }
 
-    override val isSwapEnabled = true
+    override val isSwapEnabled = false
 
     override fun getApplicationSignatures() = try {
         val signatureList = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -594,6 +594,7 @@ abstract class App : CoreApp(), WorkConfiguration.Provider, ImageLoaderFactory {
             pinComponent.initDefaultPinLevel()
             accountManager.clearAccounts()
             wcSessionManager.start()
+/*
             swapSyncService.start()
             // Fire-and-forget like the neighbouring starts: nothing below depends on it, and
             // awaiting it would hold the rest of startup behind a network round trip. Guarded
@@ -608,6 +609,7 @@ abstract class App : CoreApp(), WorkConfiguration.Provider, ImageLoaderFactory {
                     Timber.e(e, "Private send sync failed")
                 }
             }
+*/
 
             AppVersionManager(systemInfoManager, localStorage).apply { storeAppVersion() }
 

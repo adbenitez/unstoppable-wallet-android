@@ -51,7 +51,7 @@ import io.horizontalsystems.walletkit.modules.balance.ZcashLockedValue
 import io.horizontalsystems.walletkit.modules.balance.ui.BalanceActionButton
 import io.horizontalsystems.walletkit.modules.balance.ui.ZcashMigrationBottomSheet
 import io.horizontalsystems.walletkit.modules.coin.CoinPage
-import io.horizontalsystems.walletkit.modules.multiswap.SwapPage
+//import io.horizontalsystems.walletkit.modules.multiswap.SwapPage
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.receive.ReceivePage
 import io.horizontalsystems.walletkit.modules.send.v2.SendV2Page
@@ -880,6 +880,7 @@ private fun ButtonsRow(
                 )
             },
         )
+/*
         if (viewItem.swapVisible) {
             BalanceActionButton(
                 variant = ButtonVariant.Secondary,
@@ -892,6 +893,7 @@ private fun ButtonsRow(
                 },
             )
         }
+*/
     }
 }
 

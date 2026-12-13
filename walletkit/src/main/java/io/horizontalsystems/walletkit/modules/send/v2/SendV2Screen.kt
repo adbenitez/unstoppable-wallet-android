@@ -46,8 +46,8 @@ import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.core.shorten
 import io.horizontalsystems.walletkit.entities.Address
-import io.horizontalsystems.walletkit.modules.crosspay.CrossPayTabBody
-import io.horizontalsystems.walletkit.modules.crosspay.CrossPayTabViewModel
+//import io.horizontalsystems.walletkit.modules.crosspay.CrossPayTabBody
+//import io.horizontalsystems.walletkit.modules.crosspay.CrossPayTabViewModel
 import io.horizontalsystems.walletkit.modules.memo.HSMemoInput
 import io.horizontalsystems.walletkit.modules.multiswap.SwapError
 import io.horizontalsystems.walletkit.modules.multiswap.TokenNotEnabled
@@ -55,7 +55,7 @@ import io.horizontalsystems.walletkit.modules.multiswap.WalletNotSynced
 import io.horizontalsystems.walletkit.modules.multiswap.WalletSyncing
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
-import io.horizontalsystems.walletkit.modules.privatesend.PrivateSendConfirmationPage
+//import io.horizontalsystems.walletkit.modules.privatesend.PrivateSendConfirmationPage
 import io.horizontalsystems.walletkit.modules.send.AddressRiskySheet
 import io.horizontalsystems.walletkit.ui.compose.ComposeAppTheme
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
@@ -123,8 +123,8 @@ fun SendV2Screen(
         val tabs = SendTab.entries.filter {
             when (it) {
                 SendTab.Standard -> true
-                SendTab.Private -> uiState.privateSendSupported
-                SendTab.CrossPay -> purpose is SendV2Page.Purpose.Transfer
+                SendTab.Private -> false
+                SendTab.CrossPay -> false
             }
         }
 
@@ -147,15 +147,7 @@ fun SendV2Screen(
                     .background(ComposeAppTheme.colors.lawrence)
                     .imePadding()
             ) {
-                if (formViewModel == null) {
-                    val crossPayViewModel = viewModel<CrossPayTabViewModel>(
-                        factory = CrossPayTabViewModel.Factory(wallet, viewModel.chainSettingsFlow)
-                    )
-                    CrossPayTabBody(
-                        navigation = navigation,
-                        viewModel = crossPayViewModel,
-                    )
-                } else {
+                if (formViewModel != null) {
                     SendFormTab(
                         navigation = navigation,
                         viewModel = formViewModel,
@@ -189,16 +181,7 @@ private fun ColumnScope.SendFormTab(
         val address = uiState.address
         val amount = uiState.amount
         if (address != null && amount != null) {
-            val page = if (isPrivateSend) {
-                PrivateSendConfirmationPage(
-                    PrivateSendConfirmationPage.Input(
-                        wallet = wallet,
-                        recipient = address.hex,
-                        amount = amount,
-                        sendEntryPointDestId = sendEntryPointDestId,
-                    )
-                )
-            } else {
+            val page =
                 SendV2ConfirmPage(
                     SendV2ConfirmPage.Input(
                         wallet = wallet,
@@ -209,7 +192,6 @@ private fun ColumnScope.SendFormTab(
                         sendEntryPointDestId = sendEntryPointDestId,
                     )
                 )
-            }
             navigation.slideFromRight(page)
         }
     }

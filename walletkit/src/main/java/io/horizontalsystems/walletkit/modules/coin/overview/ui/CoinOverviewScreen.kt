@@ -52,7 +52,7 @@ import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 import io.horizontalsystems.walletkit.modules.managewallets.ManageWalletsModule
 import io.horizontalsystems.walletkit.modules.managewallets.ManageWalletsViewModel
 import io.horizontalsystems.walletkit.modules.markdown.MarkdownPage
-import io.horizontalsystems.walletkit.modules.multiswap.SwapPage
+//import io.horizontalsystems.walletkit.modules.multiswap.SwapPage
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.enablecoin.restoresettings.AccountPickerResult
 import io.horizontalsystems.walletkit.modules.nav3.observeResult
@@ -313,9 +313,8 @@ fun CoinOverviewScreen(
                                     Spacer(modifier = Modifier.height(32.dp))
                                     CellFooter(text = stringResource(id = R.string.Market_PoweredByApi))
                                 }
-                                coinToken?.let {
-                                    CoinBottomButtons(coinToken, popularToken, navigation)
-                                }
+//                                coinToken?.let {
+//                                    CoinBottomButtons(coinToken, popularToken, navigation)
                             }
                         }
 
@@ -420,6 +419,7 @@ fun Loading() {
     }
 }
 
+/*
 @Composable
 private fun CoinBottomButtons(
     coinToken: Token,
@@ -467,3 +467,4 @@ private fun CoinBottomButtons(
         }
     }
 }
+*/

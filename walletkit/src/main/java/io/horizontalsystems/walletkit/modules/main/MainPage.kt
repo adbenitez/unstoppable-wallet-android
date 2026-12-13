@@ -45,7 +45,7 @@ import io.horizontalsystems.walletkit.core.stats.statTab
 import io.horizontalsystems.walletkit.modules.balance.ui.BalanceScreen
 import io.horizontalsystems.walletkit.modules.main.MainModule.MainNavigation
 import io.horizontalsystems.walletkit.modules.market.MarketScreen
-import io.horizontalsystems.walletkit.modules.multiswap.SwapScreen
+//import io.horizontalsystems.walletkit.modules.multiswap.SwapScreen
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.rateapp.RateApp
 import io.horizontalsystems.walletkit.modules.releasenotes.ReleaseNotesPage
@@ -56,6 +56,7 @@ import io.horizontalsystems.walletkit.modules.sendtokenselect.SendTokenSelectPag
 import io.horizontalsystems.walletkit.modules.settings.donate.WhyDonatePage
 import io.horizontalsystems.walletkit.modules.settings.main.SettingsScreen
 import io.horizontalsystems.walletkit.modules.tor.TorStatusView
+import io.horizontalsystems.walletkit.modules.transactions.TransactionsScreen
 import io.horizontalsystems.walletkit.modules.transactions.TransactionsViewModel
 import io.horizontalsystems.walletkit.modules.walletconnect.WCAccountTypeNotSupportedSheet
 import io.horizontalsystems.walletkit.modules.walletconnect.WCErrorNoAccountSheet
@@ -179,6 +180,7 @@ private fun MainScreen(
                 when (navItem) {
                     MainNavigation.Market -> MarketScreen(navigation)
                     MainNavigation.Balance -> BalanceScreen(navigation)
+/*
                     MainNavigation.Swap -> SwapScreen(
                         navigation = navigation,
                         parentScreenContentKey = parentScreenContentKey,
@@ -186,6 +188,12 @@ private fun MainScreen(
                         bottomPadding = navigationBarHeight,
                         closeAfterSwap = false,
                         autofocus = false
+                    )
+*/
+                    MainNavigation.Transactions -> TransactionsScreen(
+                        navigation = navigation,
+                        viewModel = transactionsViewModel,
+                        showBackButton = false,
                     )
 
                     MainNavigation.Settings -> SettingsScreen(navigation)

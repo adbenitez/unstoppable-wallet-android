@@ -74,6 +74,10 @@ private const val SlideDurationMillis = 300L
 fun TransactionsScreen(
     navigation: HSNavigation,
     viewModel: TransactionsViewModel,
+    // False when this renders as a bottom-navigation root tab, where a back arrow would be wrong
+    // (there is nothing to go back to). True when pushed as TransactionsPage from the balance
+    // screen's top bar, where it pops back to the wallet.
+    showBackButton: Boolean = true,
 ) {
     val accountsViewModel =
         viewModel<BalanceAccountsViewModel>(factory = BalanceModule.AccountsFactory())
@@ -93,7 +97,7 @@ fun TransactionsScreen(
 
     HSScaffold(
         title = stringResource(R.string.Transactions_Title),
-        onBack = navigation::removeLastOrNull,
+        onBack = if (showBackButton) navigation::removeLastOrNull else null,
         menuItems = buildList {
             add(
                 MenuItem(

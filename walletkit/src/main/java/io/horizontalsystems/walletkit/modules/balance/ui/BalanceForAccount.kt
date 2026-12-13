@@ -147,6 +147,7 @@ fun BalanceForAccount(
                     )
                 )
             }
+/*
             add(
                 MenuItem(
                     title = TranslatableString.ResString(R.string.Transactions_Title),
@@ -161,6 +162,7 @@ fun BalanceForAccount(
                     }
                 )
             )
+*/
             add(
                 MenuItem(
                     title = TranslatableString.ResString(R.string.ManageAccounts_Title),

@@ -394,10 +394,12 @@ interface ChainPlugin {
      * [settings], or null for other chains. A timelock is never part of them: the deposit
      * must be spendable by the provider immediately.
      */
+    /*
     fun privateSendBtcParams(
         token: Token,
         settings: SendChainSettings?,
     ): io.horizontalsystems.walletkit.modules.privatesend.PrivateSendBtcParams? = null
+     */
 
     /**
      * Page behind the send screen's settings icon, or null when the chain has none. [address]

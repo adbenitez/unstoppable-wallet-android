@@ -95,7 +95,7 @@ val BalanceViewItem2.contextMenuItems: List<BalanceContextMenuViewItem>
             listOf(
                 BalanceContextMenuItem.Send.toDropDownItem(),
                 BalanceContextMenuItem.CopyAddress.toDropDownItem(),
-                BalanceContextMenuItem.Swap.toDropDownItem(),
+//                BalanceContextMenuItem.Swap.toDropDownItem(),
                 BalanceContextMenuItem.CoinInfo.toDropDownItem(),
                 BalanceContextMenuItem.HideToken.toDropDownItem()
             )

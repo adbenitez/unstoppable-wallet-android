@@ -58,7 +58,7 @@ import io.horizontalsystems.walletkit.modules.balance.TotalUIState
 import io.horizontalsystems.walletkit.modules.balance.token.TokenBalancePage
 import io.horizontalsystems.walletkit.modules.coin.CoinPage
 import io.horizontalsystems.walletkit.modules.managewallets.ManageWalletsPage
-import io.horizontalsystems.walletkit.modules.multiswap.SwapPage
+//import io.horizontalsystems.walletkit.modules.multiswap.SwapPage
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.rateapp.RateAppModule
 import io.horizontalsystems.walletkit.modules.rateapp.RateAppViewModel
@@ -277,6 +277,7 @@ fun BalanceItems(
                                 )
                             }
                         )
+/*
                         if (viewModel.isSwapEnabled) {
                             BalanceActionButton(
                                 variant = ButtonVariant.Secondary,
@@ -292,6 +293,7 @@ fun BalanceItems(
                                 }
                             )
                         }
+ */
                     }
                 }
             }
@@ -514,6 +516,7 @@ private fun handleContextMenuClick(
         BalanceContextMenuItem.CopyAddress -> { onAddressCopyClick.invoke(balanceViewItem.wallet) }
 
         BalanceContextMenuItem.Swap -> {
+/*
             navigation.slideFromRight(
                 SwapPage(SwapPage.Input(tokenIn = balanceViewItem.wallet.token))
             )
@@ -522,6 +525,7 @@ private fun handleContextMenuClick(
                 page = StatPage.Balance,
                 event = StatEvent.Open(StatPage.Swap)
             )
+ */
         }
 
         BalanceContextMenuItem.CoinInfo -> {

@@ -85,9 +85,9 @@ class MainViewModel(
             }
             add(MainNavigation.Balance)
             if (swapTabEnabled) {
-                add(MainNavigation.Swap)
+//                add(MainNavigation.Swap)
             }
-//            add(MainNavigation.Transactions)
+            add(MainNavigation.Transactions)
             add(MainNavigation.Settings)
         }
     private val selectedTabItem: MainNavigation
@@ -213,7 +213,7 @@ class MainViewModel(
     // refuses. Accounts load after this view model is built
     // (App.startTasks -> initDefaultPinLevel), so treating "not loaded yet" as a watch account
     // would drop the tab from the first frame and shift the bar under the user once it arrives.
-    private fun isSwapTabEnabled(): Boolean = accountManager.activeAccount?.isWatchAccount != true
+    private fun isSwapTabEnabled(): Boolean = false // accountManager.activeAccount?.isWatchAccount != true
 
 
     fun whatsNewShown() {
@@ -323,13 +323,13 @@ class MainViewModel(
             )
         }
 
-//        MainNavigation.Transactions -> {
-//            MainModule.NavigationViewItem(
-//                mainNavItem = item,
-//                selected = selected,
-//                enabled = transactionsEnabled,
-//            )
-//        }
+        MainNavigation.Transactions -> {
+            MainModule.NavigationViewItem(
+                mainNavItem = item,
+                selected = selected,
+                enabled = transactionsEnabled,
+            )
+        }
 
         MainNavigation.Settings -> {
             MainModule.NavigationViewItem(
@@ -348,6 +348,7 @@ class MainViewModel(
             )
         }
 
+/*
         MainNavigation.Swap -> {
             MainModule.NavigationViewItem(
                 mainNavItem = item,
@@ -355,6 +356,7 @@ class MainViewModel(
                 enabled = true,
             )
         }
+*/
     }
 
     private fun getTabIndexToOpen(): Int {

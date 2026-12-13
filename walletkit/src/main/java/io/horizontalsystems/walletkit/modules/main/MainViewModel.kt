@@ -61,7 +61,6 @@ class MainViewModel(
     private var wcPendingRequestsCount = 0
     private var marketsTabEnabled = localStorage.marketsTabEnabledFlow.value
     private var transactionsEnabled = isTransactionsTabEnabled()
-    private var swapTabEnabled = isSwapTabEnabled()
     private var settingsBadge: MainModule.BadgeType? = null
     private val launchPage: LaunchPage
         get() = localStorage.launchPage ?: LaunchPage.Auto
@@ -84,9 +83,6 @@ class MainViewModel(
                 add(MainNavigation.Market)
             }
             add(MainNavigation.Balance)
-            if (swapTabEnabled) {
-//                add(MainNavigation.Swap)
-            }
             add(MainNavigation.Transactions)
             add(MainNavigation.Settings)
         }
@@ -166,7 +162,6 @@ class MainViewModel(
             accountManager.activeAccountStateFlow.collect {
                 if (it is ActiveAccountState.ActiveAccount) {
                     updateTransactionsTabEnabled()
-                    updateSwapTabEnabled()
                 }
             }
         }
@@ -208,13 +203,6 @@ class MainViewModel(
     )
 
     private fun isTransactionsTabEnabled(): Boolean = !accountManager.isAccountsEmpty
-
-    // Hiding a tab fails open, unlike the deeplink guard, which waits for the account and then
-    // refuses. Accounts load after this view model is built
-    // (App.startTasks -> initDefaultPinLevel), so treating "not loaded yet" as a watch account
-    // would drop the tab from the first frame and shift the bar under the user once it arrives.
-    private fun isSwapTabEnabled(): Boolean = false // accountManager.activeAccount?.isWatchAccount != true
-
 
     fun whatsNewShown() {
         showWhatsNew = false
@@ -293,11 +281,6 @@ class MainViewModel(
         syncNavigation()
     }
 
-    private fun updateSwapTabEnabled() {
-        swapTabEnabled = isSwapTabEnabled()
-        syncNavigation()
-    }
-
     fun wcSupportStateHandled() {
         wcSupportState = null
         emitState()
@@ -348,15 +331,6 @@ class MainViewModel(
             )
         }
 
-/*
-        MainNavigation.Swap -> {
-            MainModule.NavigationViewItem(
-                mainNavItem = item,
-                selected = selected,
-                enabled = true,
-            )
-        }
-*/
     }
 
     private fun getTabIndexToOpen(): Int {
